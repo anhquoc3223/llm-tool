@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ LLM Đa năng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> Công cụ LLM Đa năng</h1>
+            <p>Nhập văn bản và chọn chức năng để xử lý với AI</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="textInput">Nhập văn bản của bạn:</label>
+                    <textarea 
+                        id="textInput" 
+                        placeholder="Nhập văn bản cần xử lý..."
+                        rows="6"
+                    ></textarea>
+                </div>
+
+                <div class="task-buttons">
+                    <button class="task-btn" data-task="summarize">
+                        <i class="fas fa-compress-alt"></i>
+                        Tóm tắt
+                    </button>
+                    <button class="task-btn" data-task="translate_french">
+                        <i class="fas fa-language"></i>
+                        Dịch sang tiếng Pháp
+                    </button>
+                    <button class="task-btn" data-task="explain_simple">
+                        <i class="fas fa-child"></i>
+                        Giải thích như thể tôi 5 tuổi
+                    </button>
+                    <button class="task-btn" data-task="extract_keywords">
+                        <i class="fas fa-tags"></i>
+                        Trích xuất từ khóa
+                    </button>
+                    <button class="task-btn" data-task="generate_python">
+                        <i class="fas fa-code"></i>
+                        Tạo mã Python
+                    </button>
+                </div>
+
+                <button id="clearBtn" class="clear-btn">
+                    <i class="fas fa-trash"></i>
+                    Xóa tất cả
+                </button>
+            </div>
+
+            <div class="output-section">
+                <div class="output-header">
+                    <h3>Kết quả:</h3>
+                    <div class="loading" id="loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Đang xử lý...
+                    </div>
+                </div>
+                <div class="output-content" id="outputContent">
+                    <div class="placeholder">
+                        <i class="fas fa-arrow-up"></i>
+                        <p>Chọn một chức năng để bắt đầu xử lý văn bản</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Công cụ LLM Đa năng - Powered by AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
